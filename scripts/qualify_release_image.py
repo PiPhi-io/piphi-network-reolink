@@ -26,6 +26,8 @@ def http_status(url: str, token: str | None = None) -> int:
             return response.status
     except urllib.error.HTTPError as exc:
         return exc.code
+    except (urllib.error.URLError, OSError):
+        return 0
 
 
 def main() -> int:

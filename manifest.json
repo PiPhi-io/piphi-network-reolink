@@ -3,7 +3,7 @@
   "manifest_version": "1.0",
   "id": "piphi-network-reolink",
   "name": "Reolink cameras",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Securely verify and monitor local powered Reolink cameras and NVR channels.",
   "metadata": {
     "generator": "piphi-network-create",
@@ -17,7 +17,7 @@
     "website": "https://piphi.io"
   },
   "license": "Apache-2.0",
-  "image": "ghcr.io/piphi-io/piphi-network-reolink:0.3.0",
+  "image": "ghcr.io/piphi-io/piphi-network-reolink:0.3.1",
   "platforms": [
     "linux"
   ],
@@ -25,7 +25,7 @@
     "linux": {
       "type": "container",
       "container": {
-        "image": "ghcr.io/piphi-io/piphi-network-reolink:0.3.0",
+        "image": "ghcr.io/piphi-io/piphi-network-reolink:0.3.1",
         "ports": [
           {
             "container": 4225,
@@ -237,7 +237,7 @@
       "manual"
     ],
     "connectivity": "local",
-    "offline_support": "Last-known inventory and stale availability remain visible without internet; the device must be reachable on the local network."
+    "offline_support": "partial"
   },
   "onboarding": {
     "mode": "manual"

@@ -30,7 +30,7 @@ def test_exact_release_metadata_and_governance_contract() -> None:
     settings = (ROOT / "src/piphi_network_reolink/settings.py").read_text(encoding="utf-8")
     version = manifest["version"]
     image = f"ghcr.io/piphi-io/piphi-network-reolink:{version}"
-    assert version == project["version"] == "0.3.0"
+    assert version == project["version"] == "0.3.1"
     assert f'INTEGRATION_VERSION = "{version}"' in settings
     assert manifest["image"] == image
     assert manifest["runtime"]["linux"]["container"]["image"] == image

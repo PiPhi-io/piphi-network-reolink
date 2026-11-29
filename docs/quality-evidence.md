@@ -1,4 +1,4 @@
-# Reolink 0.3.0 executable quality evidence
+# Reolink 0.3.1 executable quality evidence
 
 This release adopts the testing philosophy of Home Assistant's Reolink config flow, coordinator,
 entity, push-event, and IQS suites where those ideas map to PiPhi. It does **not** claim Home

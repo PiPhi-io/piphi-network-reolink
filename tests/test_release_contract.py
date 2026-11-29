@@ -1,11 +1,27 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
+
+
+def test_release_health_probe_treats_startup_reset_as_not_ready(monkeypatch) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "qualify_release_image", ROOT / "scripts/qualify_release_image.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    def reset(*_args, **_kwargs):
+        raise ConnectionResetError("container is still starting")
+
+    monkeypatch.setattr("urllib.request.urlopen", reset)
+    assert module.http_status("http://127.0.0.1:1/health") == 0
 
 
 def test_exact_release_metadata_and_governance_contract() -> None:
@@ -40,6 +56,7 @@ def test_container_and_release_workflow_enforce_supply_chain_contract() -> None:
     assert "sbom: true" in workflow
     assert "actions/attest@v4" in workflow
     assert "steps.build.outputs.digest" in workflow
+    assert ".release-tooling/scripts/qualify_release_image.py" in workflow
     for requirement in ("@sha256:", "--read-only", "Healthcheck", "SBOM", "provenance", "401"):
         assert requirement in qualifier
 
